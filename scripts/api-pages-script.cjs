@@ -818,7 +818,9 @@ for (const categoryKey in jsonData) {
           mdxContent += `**API Documentation Code Examples**:\n\n`
           allExamples.forEach((example) => {
             const exampleName = getGroupName(jsonData, example.name);
-            mdxContent += `- [${exampleName}](${example.url}): ${example.title}\n`
+            mdxContent += exampleName
+              ? `- [${exampleName}](${example.url}): ${example.title}\n`
+              : `- ${example.title}\n`
           })
         }
 
