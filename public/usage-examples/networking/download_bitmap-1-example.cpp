@@ -7,6 +7,10 @@ int main()
 
     // Download the bitmap from the web server
     bitmap earth = download_bitmap("Earth", image_url, 443);
+    const bool bitmap_loaded = bitmap_valid(earth);
+    const string status = bitmap_loaded
+        ? "Bitmap downloaded from the internet"
+        : "Could not download or load the bitmap.";
 
     open_window("Downloaded Bitmap", 700, 500);
 
@@ -17,14 +21,16 @@ int main()
         clear_screen(color_white());
 
         draw_text(
-            "Bitmap downloaded from the internet",
+            status,
             color_black(),
             170,
             40
         );
 
-        // Draw the downloaded bitmap
-        draw_bitmap(earth, 220, 100);
+        if (bitmap_loaded)
+        {
+            draw_bitmap(earth, 220, 100);
+        }
 
         refresh_screen(60);
     }

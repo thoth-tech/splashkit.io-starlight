@@ -15,6 +15,10 @@ namespace DownloadBitmapExample
                 imageUrl,
                 443
             );
+            bool bitmapLoaded = earth is not null && SplashKit.BitmapValid(earth);
+            string status = bitmapLoaded
+                ? "Bitmap downloaded from the internet"
+                : "Could not download or load the bitmap.";
 
             Window window = new Window(
                 "Downloaded Bitmap",
@@ -29,14 +33,16 @@ namespace DownloadBitmapExample
                 window.Clear(Color.White);
 
                 window.DrawText(
-                    "Bitmap downloaded from the internet",
+                    status,
                     Color.Black,
                     170,
                     40
                 );
 
-                // Draw the downloaded bitmap
-                earth.Draw(220, 100);
+                if (bitmapLoaded)
+                {
+                    earth?.Draw(220, 100);
+                }
 
                 window.Refresh(60);
             }

@@ -6,6 +6,10 @@ string imageUrl =
 
 // Download the bitmap from the web server
 Bitmap earth = DownloadBitmap("Earth", imageUrl, 443);
+bool bitmapLoaded = earth is not null && BitmapValid(earth);
+string status = bitmapLoaded
+    ? "Bitmap downloaded from the internet"
+    : "Could not download or load the bitmap.";
 
 OpenWindow("Downloaded Bitmap", 700, 500);
 
@@ -16,14 +20,16 @@ while (!QuitRequested())
     ClearScreen(ColorWhite());
 
     DrawText(
-        "Bitmap downloaded from the internet",
+        status,
         ColorBlack(),
         170,
         40
     );
 
-    // Draw the downloaded bitmap
-    DrawBitmap(earth, 220, 100);
+    if (bitmapLoaded && earth is not null)
+    {
+        DrawBitmap(earth, 220, 100);
+    }
 
     RefreshScreen(60);
 }
