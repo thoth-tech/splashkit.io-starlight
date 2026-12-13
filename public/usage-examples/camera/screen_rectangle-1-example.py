@@ -30,7 +30,7 @@ draw_text_no_font_no_size(
 )
 
 draw_text_no_font_no_size(
-    "Window size: 640 x 480",
+    f"Window size: {int(screen.width)} x {int(screen.height)}",
     color_black(),
     30,
     75

@@ -1,10 +1,19 @@
 #include "splashkit.h"
+#include <string>
+
 
 int main()
 {
     open_window("Screen Rectangle", 640, 480);
 
     rectangle screen = screen_rectangle();
+
+    int width = static_cast<int>(screen.width);
+    int height = static_cast<int>(screen.height);
+
+    std::string width_str = std::to_string(width);
+    std::string height_str = std::to_string(height);
+
 
     clear_screen(COLOR_WHITE);
 
@@ -19,7 +28,7 @@ int main()
     );
 
     draw_text(
-        "Window size: 640 x 480",
+        "Window size: " + width_str + " x " + height_str,
         COLOR_BLACK,
         30,
         75

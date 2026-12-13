@@ -31,7 +31,7 @@ DrawText(
 );
 
 DrawText(
-    "Window size: 640 x 480",
+    "Window size: " + screen.Width + " x " + screen.Height,
     ColorBlack(),
     30,
     75

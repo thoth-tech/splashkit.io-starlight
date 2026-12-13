@@ -36,7 +36,7 @@ namespace ScreenRectangleExample
             );
 
             SplashKit.DrawText(
-                "Window size: 640 x 480",
+                "Window size: " + screen.Width + " x " + screen.Height,
                 SplashKit.ColorBlack(),
                 30,
                 75
