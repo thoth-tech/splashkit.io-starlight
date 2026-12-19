@@ -1,4 +1,5 @@
 #include "splashkit.h"
+#include <string>
 
 int main()
 {
@@ -18,7 +19,7 @@ int main()
         draw_line(COLOR_RED, 0, pointer_height, 800, pointer_height);
 
         draw_text("Move the mouse up and down to change the gauge.", COLOR_BLACK, 20, 20);
-        draw_text("Mouse Y: " + to_string(static_cast<int>(pointer_height)), COLOR_BLACK, 20, 60);
+        draw_text("Mouse Y: " + std::to_string(static_cast<int>(pointer_height)), COLOR_BLACK, 20, 60);
 
         refresh_screen(60);
     }

@@ -1,4 +1,5 @@
 #include "splashkit.h"
+#include <string>
 
 int main()
 {
@@ -23,8 +24,8 @@ int main()
         draw_line(COLOR_BLUE, mouse_vector.x, mouse_vector.y, mouse_vector.x + head_right.x, mouse_vector.y + head_right.y);
 
         draw_text("Move the mouse to aim the arrow from the corner.", COLOR_BLACK, 20, 510);
-        draw_text("Vector X: " + to_string(static_cast<int>(mouse_vector.x)), COLOR_BLACK, 20, 540);
-        draw_text("Vector Y: " + to_string(static_cast<int>(mouse_vector.y)), COLOR_BLACK, 20, 570);
+        draw_text("Vector X: " + std::to_string(static_cast<int>(mouse_vector.x)), COLOR_BLACK, 20, 540);
+        draw_text("Vector Y: " + std::to_string(static_cast<int>(mouse_vector.y)), COLOR_BLACK, 20, 570);
 
         refresh_screen(60);
     }
