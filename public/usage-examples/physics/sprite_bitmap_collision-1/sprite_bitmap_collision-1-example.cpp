@@ -31,7 +31,7 @@ int main()
     if (sprite_bitmap_collision(sk_sprite, file_bmp, file_bmp_loc.x, file_bmp_loc.y))
         write_line("SplashKit got a new file!");
 
-    if (sprite_bitmap_collision(sk_sprite, file_bmp, bug_bmp_loc.x, bug_bmp_loc.y))
+    if (sprite_bitmap_collision(sk_sprite, bug_bmp, bug_bmp_loc.x, bug_bmp_loc.y))
         write_line("SplashKit has bugs!");
 
     // Refresh the screen and delay before closing
