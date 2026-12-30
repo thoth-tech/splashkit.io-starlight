@@ -1,1 +1,1 @@
-Move the Sprite into the Triangle 
+Move the Sprite into the Triangle
