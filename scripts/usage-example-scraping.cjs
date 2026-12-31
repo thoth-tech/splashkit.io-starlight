@@ -8,6 +8,22 @@ const path = require('path'); // Handle and transform file paths
 
 const srcDirectory = "./public/usage-examples"; //directory to be scraped
 const outputDirectory = "./scripts/json-files/usage-example-references.json" //directory where "Usage Example" functions will be savedc
+// Recursively collect files from a directory and its subdirectories.
+function getAllFilePaths(dir, allFiles = []) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+
+    entries.forEach(entry => {
+        const fullPath = path.join(dir, entry.name);
+
+        if (entry.isDirectory()) {
+            getAllFilePaths(fullPath, allFiles);
+        } else {
+            allFiles.push(fullPath);
+        }
+    });
+
+    return allFiles;
+}
 
 // ------------------------------------------------------------------------------
 // Scraping all of the folders in usage example and retrieving the functions and title 
@@ -28,14 +44,14 @@ function getAvailableExamplesFunctionUsage(dir) {
 
             // Checking if the path is a directory
             if (stats.isDirectory()) {
-                const files = fs.readdirSync(folderPath);
+                const files = getAllFilePaths(folderPath);
 
                 const pythonFiles = files.filter(
                     file => path.extname(file).toLowerCase() === ".py"
                 );
 
-                pythonFiles.forEach(pyFile => {
-                    const pythonPath = path.join(folderPath, pyFile);
+                pythonFiles.forEach(pythonPath => {
+                    const pyFile = path.basename(pythonPath);
                     const textPath = pythonPath.replace(/\.py$/i, ".txt");
 
                     if (!fs.existsSync(textPath)) {

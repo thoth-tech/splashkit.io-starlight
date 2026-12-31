@@ -124,7 +124,7 @@ function getAllFinishedExamples() {
     // Extract the portion before the first '-'
     if (txtFiles.length > 0) {
       txtFiles.forEach((file) => {
-        allExamples.push(file);
+        allExamples.push(path.basename(file));
       });
     }
   });
@@ -357,7 +357,7 @@ function getUsageExampleContent(jsonData, categoryKey, groupName, functionKey) {
         // Code tabs
         mdxData += "<Tabs syncKey=\"code-language\">\n";
         languageOrder.forEach((lang) => {
-          const languageFiles = functionFiles.filter(file => file.startsWith(exampleKey)).filter(file => file.endsWith(languageFileExtensions[lang]));
+          const languageFiles = functionFiles.filter(file => path.basename(file).startsWith(exampleKey)).filter(file => file.endsWith(languageFileExtensions[lang]));
 
           if (languageFiles.length > 0) {
             languageCodeAvailable[lang] = true;
