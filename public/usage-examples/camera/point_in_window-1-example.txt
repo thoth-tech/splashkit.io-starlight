@@ -1,0 +1,1 @@
+Checking Whether a Moving Point Is Inside the Window
